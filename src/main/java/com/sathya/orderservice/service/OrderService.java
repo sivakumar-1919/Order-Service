@@ -1,6 +1,7 @@
 package com.sathya.orderservice.service;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.List;
 import java.util.Optional;
 
@@ -20,7 +21,9 @@ public class OrderService {
 //	PLACE ORDER
 	public Order placeOrder(Order order) {
 		
-		   order.setOrderDate(LocalDateTime.now());
+		order.setOrderDate(
+			    LocalDateTime.now(ZoneId.of("Asia/Kolkata"))
+			);
 
 	        double totalAmount = 0.0;
 
